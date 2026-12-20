@@ -1,0 +1,19 @@
+rank,code,name,family,is_indian,primary_script,script_type,phoneme_rows,orthographic_depth,homophony_density,morphological_syncretism,deictic_pragmatic_collapse,boundary_ambiguity,composite_ambiguity,clarity_score,band,decoding_load_index,decoding_tier
+1,sat,Santali,Austroasiatic,yes,Ol Chiki,alphabet,28,8.0,24.0,18.0,16.0,24.0,17.60,82.40,High clarity,1.19,Transparent (low decoding load)
+2,te,Telugu,Dravidian,yes,Telugu,abugida,46,10.0,28.0,24.0,22.0,34.0,22.70,77.30,High clarity,1.35,Transparent (low decoding load)
+3,kn,Kannada,Dravidian,yes,Kannada,abugida,46,9.0,26.0,24.0,34.0,32.0,23.45,76.55,High clarity,1.33,Transparent (low decoding load)
+4,ml,Malayalam,Dravidian,yes,Malayalam,abugida,48,14.0,27.0,26.0,20.0,42.0,24.75,75.25,High clarity,1.44,Transparent (low decoding load)
+5,mr,Marathi,Indo-Aryan,yes,Devanagari,abugida,46,22.0,33.0,27.0,19.0,23.0,25.45,74.55,High clarity,1.53,Transparent (low decoding load)
+6,gu,Gujarati,Indo-Aryan,yes,Gujarati,abugida,44,20.0,34.0,28.0,22.0,24.0,26.00,74.00,High clarity,1.50,Transparent (low decoding load)
+7,ta,Tamil,Dravidian,yes,Tamil,abugida,28,24.0,28.0,22.0,18.0,40.0,26.10,73.90,High clarity,1.62,Intermediate
+8,es,Spanish,World Baseline · Romance,no,Latin,alphabet,22,11.0,32.0,36.0,40.0,18.0,26.65,73.35,High clarity,1.23,Transparent (low decoding load)
+9,ru,Russian,World Baseline · Slavic,no,Cyrillic,alphabet,26,24.0,34.0,18.0,38.0,20.0,26.80,73.20,High clarity,1.45,Transparent (low decoding load)
+10,sa,Sanskrit,Indo-Aryan,yes,Devanagari,abugida,45,10.0,40.0,10.0,28.0,66.0,28.60,71.40,High clarity,1.44,Transparent (low decoding load)
+11,pa,Punjabi,Indo-Aryan,yes,Gurmukhi / Shahmukhi,abugida,43,28.0,45.0,42.0,46.0,25.0,37.30,62.70,Moderate clarity,1.65,Intermediate
+12,hi,Hindi,Indo-Aryan,yes,Devanagari,abugida,47,25.0,46.0,40.0,56.0,24.0,37.75,62.25,Moderate clarity,1.59,Intermediate
+13,bn,Bengali,Indo-Aryan,yes,Bengali–Assamese,abugida,43,36.0,44.0,48.0,42.0,26.0,39.80,60.20,Moderate clarity,1.79,Intermediate
+14,ar,Arabic (MSA),World Baseline · Semitic,no,Arabic Abjad,abjad,30,78.0,52.0,26.0,42.0,32.0,48.80,51.20,Moderate clarity,3.50,Very high decoding load
+15,ur,Urdu,Indo-Aryan,yes,Perso-Arabic (Nastaliq),abjad,37,74.0,54.0,40.0,56.0,36.0,53.80,46.20,High ambiguity,3.42,Very high decoding load
+16,ja,Japanese,World Baseline · Japonic,no,Kanji + Hiragana + Katakana,syllabary_logographic,22,62.0,74.0,32.0,38.0,54.0,54.20,45.80,High ambiguity,3.99,Very high decoding load
+17,en,English,World Baseline · Germanic,no,Latin,alphabet,36,88.0,68.0,76.0,52.0,22.0,65.30,34.70,High ambiguity,2.51,Deep / high decoding load
+18,zh,Mandarin Chinese,World Baseline · Sinitic,no,Hanzi (Logographic),logographic,26,58.0,86.0,82.0,34.0,62.0,66.80,33.20,High ambiguity,4.33,Very high decoding load

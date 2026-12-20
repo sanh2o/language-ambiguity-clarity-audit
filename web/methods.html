@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Methods &amp; Sources · Human Language Ambiguity &amp; Clarity Audit</title>
+  <meta name="description" content="Methodology, 5-axis scoring equations, illustrative reading acquisition formula, all 14 curated ambiguity examples, register divergence, and citations.">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .tbl { margin: 10px 0 18px; }
+    .toc { margin: 12px 0 20px; padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap doc">
+    <section class="hero">
+      <div class="kicker">Methods &amp; Sources · BharataBhashaAtlas SQLite Snapshot</div>
+      <h1>How ambiguity, clarity &amp; script gaps are scored</h1>
+      <p class="thesis">Every metric in this study is computed offline and deterministically from BharataBhashaAtlas’s read-only SQLite database (28 languages, 1,062 phoneme rows, 18 ambiguity profiles, 13 similarity pairs, 14 curated examples).</p>
+    </section>
+
+    <ol class="toc">
+      <li><a href="#scope">Orthogonal scope vs. LLM tokenization</a></li>
+      <li><a href="#scoring">5-axis composite ambiguity &amp; clarity</a></li>
+      <li><a href="#acquisition">Illustrative decoding-load index</a></li>
+      <li><a href="#gaps">Spoken closeness vs. script readability</a></li>
+      <li><a href="#examples">All 14 curated ambiguity examples</a></li>
+      <li><a href="#register">Register divergence (Hindi / Urdu / Marathi)</a></li>
+      <li><a href="#corpus">Etymology &amp; phoneme inventory context</a></li>
+      <li><a href="#citations">Primary linguistic references</a></li>
+    </ol>
+
+    <h2 id="scope">1. Orthogonal scope vs. LLM tokenization</h2>
+    <div class="callout teal">
+      <b>Different question, different axis:</b> LLM tokenization audits measure UTF-8 byte inflation and subword BPE multipliers for neural networks. This audit is strictly <em>orthogonal</em>: it evaluates human reading, orthographic decoding, spoken homophony, grammar syncretism, deictic/pragmatic collapse, boundary fusion, and cross-script mutual readability.
+    </div>
+
+    <h2 id="scoring">2. 5-axis composite ambiguity &amp; clarity</h2>
+    <p>Each of the 18 profiled languages carries five scores on a 0–100 ambiguity scale (lower = clearer), synthesized from typological and orthographic literature. User slider weights <code>w<sub>k</sub></code> are clamped to non-negative values and normalized to sum to 1:</p>
+    <div class="eq">w_norm[k] = w[k] / sum(w)    (falls back to default weights if sum == 0)
+
+composite_ambiguity = sum(w_norm[k] * axis_score[k])   for k in 5 axes
+clarity_score       = 100 - composite_ambiguity</div>
+    <p>Default weights match the stored database composite exactly (within IEEE-754 banker’s rounding to 0.1):</p>
+    <ul>
+      <li><code>orthographic_depth</code>: <strong>0.25</strong> <span class="kind sourced">DB default</span></li>
+      <li><code>homophony_density</code>: <strong>0.25</strong> <span class="kind sourced">DB default</span></li>
+      <li><code>morphological_syncretism</code>: <strong>0.20</strong> <span class="kind sourced">DB default</span></li>
+      <li><code>deictic_pragmatic_collapse</code>: <strong>0.15</strong> <span class="kind sourced">DB default</span></li>
+      <li><code>boundary_ambiguity</code>: <strong>0.15</strong> <span class="kind sourced">DB default</span></li>
+    </ul>
+
+    <h2 id="acquisition">3. Illustrative decoding-load index</h2>
+    <p><code>estimateReadingAcquisition(profile, scriptType)</code> produces an <strong>illustrative relative index</strong> inspired by Seymour et al. (2003) orthographic-depth typology <span class="kind ours">Model heuristic</span>. It is <em>not</em> a clinical reading-speed norm or longitudinal cohort estimate:</p>
+    <div class="eq">type_factor ∈ { alphabet: 1.00, abugida: 1.08, abjad: 1.48,
+                syllabary_logographic: 1.85, logographic: 2.05 }
+
+decoding_load_index = type_factor * (1 + 1.65 * (ortho/100) + 0.25 * (boundary/100))
+basic_decoding_est  = 7.5 * decoding_load_index   (illustrative months heuristic)</div>
+
+    <h2 id="gaps">4. Spoken closeness vs. script readability</h2>
+    <p>To prevent shared or divergent scripts from masking spoken intelligibility, <code>mutualIntelligibilityGap(pair)</code> separates spoken/grammatical closeness from written script mutual readability:</p>
+    <div class="eq">spoken_closeness     = (lexical_colloquial + phonological_sim + syntactic_sim) / 3
+spoken_vs_script_gap = spoken_closeness - script_mutual_readability</div>
+    <p>A large positive gap identifies a <strong>script barrier</strong> (e.g. Hindi–Urdu: 96.7% spoken closeness vs. 0% script readability → <code>+96.7 pts</code>). A negative colloquial gap indicates a <strong>shared-script boost</strong> (e.g. Hindi–Marathi: 68% colloquial vs. 94% Devanagari readability → <code>−26.0 pts</code> colloquial gap).</p>
+
+    <h2 id="examples">5. All 14 curated ambiguity examples</h2>
+    <div class="tbl"><table id="tbl-examples"></table></div>
+
+    <h2 id="register">6. Register divergence (Hindi / Urdu / Marathi)</h2>
+    <p>Daily colloquial speech unites Hindi and Urdu at ~100% overlap in the atlas’s register benchmark, whereas formal/constitutional registers diverge sharply toward Sanskritic vs. Perso-Arabic vocabulary:</p>
+    <div class="tbl"><table id="tbl-register"></table></div>
+
+    <h2 id="corpus">7. Etymology &amp; phoneme inventory context</h2>
+    <div id="corpus-summary"></div>
+
+    <h2 id="citations">8. Primary linguistic references</h2>
+    <div class="tbl"><table id="tbl-citations"></table></div>
+  </main>
+  <footer><div class="in"></div></footer>
+
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+
+    renderChrome({
+      brandMain: 'Ambiguity & Clarity',
+      brandSub: 'BharataBhashaAtlas',
+      repo: 'https://github.com/sanh2o/language-ambiguity-clarity-audit',
+      tabs: [
+        ['home', 'index.html', 'Overview'],
+        ['calc', 'calculator.html', 'Calculator'],
+        ['meth', 'methods.html', 'Methods & sources'],
+      ],
+      active: 'meth',
+      footerHtml: '<span>Data: BharataBhashaAtlas SQLite (read-only snapshot)</span><span><a href="index.html">Back to overview</a></span>',
+    });
+
+    const data = await (await fetch('./data/ambiguity.json')).json();
+
+    document.getElementById('tbl-examples').innerHTML = `<thead><tr>
+      <th>#</th><th>Language</th><th>Axis</th><th>Example</th><th>Severity</th><th>Comparative note</th>
+    </tr></thead><tbody>${data.examples.map((e) => `<tr>
+      <td class="n">${e.id}</td>
+      <td>${e.lang_name}</td>
+      <td>${e.dimension.replace('_', ' ')}</td>
+      <td><b>${e.term_native}</b><br><span class="small">${e.term_translit} · ${e.ipa || ''}</span></td>
+      <td><span class="chip ${e.severity === 'advantage' ? 'good' : (e.severity === 'high' ? 'bad' : 'warn')}">${e.severity}</span></td>
+      <td>${e.comparison_note}<br><span class="small">${e.source_note || ''}</span></td>
+    </tr>`).join('')}</tbody>`;
+
+    document.getElementById('tbl-register').innerHTML = `<thead><tr>
+      <th>Register</th><th>Hindi</th><th>Urdu</th><th>Marathi</th><th class="n">HI–UR overlap</th>
+    </tr></thead><tbody>${data.register_comparisons.map((r) => `<tr>
+      <td><b>${r.concept}</b><br><span class="small">${r.register_level.replace('_', ' ')}</span></td>
+      <td>${r.hindi_translit}</td>
+      <td>${r.urdu_translit}</td>
+      <td>${r.marathi_translit}</td>
+      <td class="n"><b>${r.overlap_pct}%</b></td>
+    </tr>`).join('')}</tbody>`;
+
+    const es = data.meta.etymology_summary;
+    document.getElementById('corpus-summary').innerHTML = `
+      <p>The underlying BharataBhashaAtlas snapshot spans <strong>${data.meta.total_languages} languages</strong>, <strong>${data.meta.total_phonemes.toLocaleString('en-US')} phoneme rows</strong> (${data.meta.profile_phoneme_rows} across the 18 ambiguity-profiled languages), and <strong>${es.etymologies} traced etymologies</strong> (${es.etymology_steps} historical transmission steps).</p>
+      <p class="small">Top etymology pathways: ${es.pathway_counts.slice(0, 6).map((p) => `${p.pathway} (${p.count})`).join(' · ')}.</p>
+    `;
+
+    document.getElementById('tbl-citations').innerHTML = `<thead><tr>
+      <th>Author &amp; year</th><th>Title</th><th>Publisher</th><th>Role</th>
+    </tr></thead><tbody>${data.citations.map((c) => `<tr>
+      <td><b>${c.author}</b> (${c.year})</td>
+      <td>${c.title}</td>
+      <td>${c.publisher}</td>
+      <td class="small">${c.relevance}</td>
+    </tr>`).join('')}</tbody>`;
+  </script>
+</body>
+</html>

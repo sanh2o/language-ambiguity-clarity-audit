@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Human Language Ambiguity &amp; Clarity Audit · BharataBhashaAtlas</title>
+  <meta name="description" content="5-axis human ambiguity and clarity audit across 18 Indic and world languages, 1,062 phoneme rows, 13 mutual-intelligibility pairs, and 14 curated examples.">
+  <meta property="og:title" content="Human Language Ambiguity &amp; Clarity Audit">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .hero { padding: 26px 0 10px; }
+    .hero h1 { font-size: clamp(28px, 3.8vw, 44px); }
+    .thesis { font-size: 16px; margin-bottom: .5em; }
+    .kpis { margin: 14px 0 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 820px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .sec-card { margin-bottom: 18px; }
+    .sec-card .sec-h { margin-bottom: 8px; }
+    .sec-card h2 { margin: 0; font-size: 22px; }
+    .ex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+    @media (max-width: 760px) { .ex-grid { grid-template-columns: 1fr; } }
+    .ex-item { background: var(--alt); border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px; }
+    .ex-item .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 4px; }
+    .ex-item .term { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--ink); }
+    .ex-item .meta { font: 11.5px var(--mono); color: var(--muted); }
+    .ex-item p { margin: 4px 0 0; font-size: 13px; color: var(--ink2); }
+    .pair-spot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 10px 0 12px; }
+    @media (max-width: 720px) { .pair-spot { grid-template-columns: 1fr; } }
+    .spot-box { background: var(--alt); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+    .spot-box .lbl { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .spot-box b { display: block; font: 600 19px var(--mono); margin: 3px 0; }
+    .spot-box p { margin: 0; font-size: 12.5px; color: var(--ink2); }
+  </style>
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Orthography · Phonology · Pragmatics · 18 Languages · 1,062 Phoneme Rows</div>
+      <h1>Indic abugidas read clearly — until script divides spoken twins</h1>
+      <p class="thesis">Transparent Brahmic scripts like Ol Chiki, Telugu, Kannada, Malayalam, and Marathi score <strong>74–82 / 100</strong> on human clarity, while deep orthographies (English <strong>34.7</strong>), unvocalized abjads (Urdu <strong>46.2</strong>), and logographic Mandarin (<strong>33.2</strong>) push decoding load onto memory and context. Crucially, Hindi and Urdu are <strong>96% colloquial twins</strong> yet <strong>0% mutually readable</strong> in print.</p>
+    </section>
+
+    <div class="kpis" id="hero-kpis"></div>
+
+    <section class="card sec-card">
+      <div class="sec-h">
+        <h2>Human clarity ranking (18 profiled languages, 0–100)</h2>
+        <span class="small">Default weights: 25/25/20/15/15 (ortho · homophony · syncretism · deictic · boundary)</span>
+        <a class="btn ghost" href="calculator.html">Re-weight axes →</a>
+      </div>
+      <div class="legend">
+        <span><i style="background:#1A6B6D"></i>Indic abugida / alphabet</span>
+        <span><i style="background:#B58129"></i>World baseline (transparent)</span>
+        <span><i style="background:#C0553A"></i>Abjad / deep / logographic</span>
+      </div>
+      <div id="chart-clarity"></div>
+    </section>
+
+    <section class="card sec-card">
+      <div class="sec-h">
+        <h2>Spoken closeness vs. script mutual readability</h2>
+        <span class="small">Hindi–Urdu vs. Hindi–Marathi and 6 key cross-script pairs (0–100%)</span>
+      </div>
+      <div class="pair-spot" id="pair-spotlights"></div>
+      <div class="legend">
+        <span><i style="background:#1A6B6D"></i>Spoken closeness (mean of colloquial, phonological &amp; syntactic)</span>
+        <span><i style="background:#C0553A"></i>Script mutual readability</span>
+        <span><i style="background:#B8B2A4"></i>Gap magnitude (pts)</span>
+      </div>
+      <div id="chart-gap"></div>
+    </section>
+
+    <div class="callout teal">
+      <b>Orthogonal to LLM tokenization:</b> This audit measures <em>human</em> ambiguity—sound-to-spelling regularity, homophony, grammar syncretism, deictic collapse, boundary fusion, and cross-script readability. It does <strong>not</strong> measure UTF-8 byte inflation, BPE token multipliers, or AI API billing.
+    </div>
+
+    <section class="card sec-card">
+      <div class="sec-h">
+        <h2>All 18 language ambiguity profiles</h2>
+        <span class="small">Click any language to inspect axes, decoding load &amp; examples</span>
+      </div>
+      <div class="tbl"><table id="tbl-profiles"></table></div>
+    </section>
+
+    <section class="card sec-card">
+      <div class="sec-h">
+        <h2>Selected real-world ambiguity &amp; contrast examples</h2>
+        <a class="small" href="methods.html#examples">See all 14 curated examples →</a>
+      </div>
+      <div class="ex-grid" id="ex-preview"></div>
+    </section>
+  </main>
+  <footer><div class="in"></div></footer>
+
+  <script type="module">
+    import { COL, fmt, renderChrome, svg, text, scale, hover, clear } from './js/kit.js';
+    import { DEFAULT_WEIGHTS, estimateReadingAcquisition, portfolioSummary } from './js/model.js';
+
+    renderChrome({
+      brandMain: 'Ambiguity & Clarity',
+      brandSub: 'BharataBhashaAtlas',
+      repo: 'https://github.com/sanh2o/language-ambiguity-clarity-audit',
+      tabs: [
+        ['home', 'index.html', 'Overview'],
+        ['calc', 'calculator.html', 'Calculator'],
+        ['meth', 'methods.html', 'Methods & sources'],
+      ],
+      active: 'home',
+      footerHtml: '<span>Data: BharataBhashaAtlas SQLite (18 profiles · 13 pairs · 1,062 phoneme rows)</span><span><a href="methods.html">Methods &amp; sources</a></span>',
+    });
+
+    const data = await (await fetch('./data/ambiguity.json')).json();
+    const sum = portfolioSummary(data, DEFAULT_WEIGHTS);
+    const hiUr = sum.hiUrGap;
+    const hiMr = sum.hiMrGap;
+
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi good"><span>Clearest overall (Indic)</span><b>${sum.clearest.name} · ${fmt.n(sum.clearest.clarityScore, 1)}</b><span>Ol Chiki · ortho depth ${fmt.n(sum.clearest.orthographic_depth, 0)}</span></div>
+      <div class="kpi bad"><span>Most ambiguous overall</span><b>${sum.mostAmbiguous.name.replace(' Chinese', '')} · ${fmt.n(sum.mostAmbiguous.clarityScore, 1)}</b><span>Indic lowest: ${sum.indicMostAmbiguous.name} (${fmt.n(sum.indicMostAmbiguous.clarityScore, 1)})</span></div>
+      <div class="kpi warn"><span>Hindi–Urdu script gap</span><b>+${fmt.n(hiUr.spokenVsScriptGap, 1)} pts</b><span>${fmt.n(hiUr.colloquial, 0)}% colloquial vs ${fmt.n(hiUr.scriptReadability, 0)}% script</span></div>
+      <div class="kpi"><span>Atlas evidence base</span><b>${fmt.n(data.meta.total_phonemes, 0)}</b><span>phoneme rows · ${data.meta.total_languages} languages · ${data.meta.similarity_pair_count} pairs</span></div>
+    `;
+
+    // SVG #1: 18-language clarity ranking bar chart
+    {
+      const host = clear(document.getElementById('chart-clarity'));
+      const W = 780, L = 162, R = 86, rowH = 23;
+      const H = sum.ranked.length * rowH + 28;
+      const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Clarity score ranking across 18 languages' }, host);
+      const sx = scale(0, 100, L, W - R);
+
+      [0, 25, 50, 75, 100].forEach((v) => {
+        svg('line', { x1: sx(v), x2: sx(v), y1: 6, y2: H - 20, stroke: v === 50 ? COL.line2 : COL.line, 'stroke-dasharray': '2 3' }, s);
+        text(s, sx(v), H - 5, `${v}`, { 'text-anchor': 'middle', class: 'lbl' });
+      });
+
+      sum.ranked.forEach((r, i) => {
+        const y = 8 + i * rowH;
+        const barCol = r.isIndian
+          ? (r.script_type === 'abjad' ? COL.terra : COL.teal)
+          : (r.clarityScore >= 65 ? COL.ochre : COL.terra);
+        text(s, L - 8, y + 14, `${r.rank}. ${r.name}`, { 'text-anchor': 'end' });
+        const rect = svg('rect', { x: L, y: y + 3, width: Math.max(2, sx(r.clarityScore) - L), height: rowH - 7, rx: 3, fill: barCol }, s);
+        text(s, sx(r.clarityScore) + 6, y + 14, `${fmt.n(r.clarityScore, 1)}`, { class: 'lbl' });
+        hover(rect, () => {
+          const acq = estimateReadingAcquisition(r, r.script_type);
+          return `<b>${r.name} (${r.primary_script})</b><br>`
+            + `Clarity: <b>${fmt.n(r.clarityScore, 2)}</b> · Ambiguity: ${fmt.n(r.compositeAmbiguity, 2)}<br>`
+            + `Ortho ${r.orthographic_depth} · Hom ${r.homophony_density} · Syn ${r.morphological_syncretism} · Dei ${r.deictic_pragmatic_collapse} · Bnd ${r.boundary_ambiguity}<br>`
+            + `Decoding-load index (illustrative): ${acq.index}× · ${r.phoneme_rows} phoneme rows`;
+        });
+      });
+    }
+
+    // Spotlights for Hindi-Urdu vs Hindi-Marathi
+    document.getElementById('pair-spotlights').innerHTML = `
+      <div class="spot-box">
+        <span class="lbl">Script barrier · hi-ur</span>
+        <b style="color:${COL.terra}">Hindi–Urdu: ${fmt.n(hiUr.colloquial, 0)}% coll. · ${fmt.n(hiUr.scriptReadability, 0)}% script</b>
+        <p>${fmt.n(hiUr.phonological, 0)}% phonological and ${fmt.n(hiUr.syntactic, 0)}% syntactic overlap (${fmt.n(hiUr.spokenCloseness, 1)}% spoken mean), split by Devanagari vs. Perso-Arabic Nastaliq.</p>
+      </div>
+      <div class="spot-box">
+        <span class="lbl">Shared-script boost · hi-mr</span>
+        <b style="color:${COL.teal}">Hindi–Marathi: ${fmt.n(hiMr.colloquial, 0)}% coll. · ${fmt.n(hiMr.scriptReadability, 0)}% script</b>
+        <p>${fmt.n(hiMr.phonological, 0)}% phonological and ${fmt.n(hiMr.syntactic, 0)}% syntactic overlap (${fmt.n(hiMr.spokenCloseness, 1)}% spoken mean), bridged by shared Devanagari script.</p>
+      </div>
+    `;
+
+    // SVG #2: Dumbbell chart of spoken closeness vs script mutual readability
+    {
+      const featuredIds = ['hi-ur', 'hi-mr', 'bn-or', 'hi-pa', 'ta-ml', 'bn-as', 'kn-te', 'mr-kok'];
+      const featured = featuredIds.map((id) => sum.gaps.find((g) => g.id === id)).filter(Boolean);
+      const host = clear(document.getElementById('chart-gap'));
+      const W = 780, L = 162, R = 104, rowH = 30;
+      const H = featured.length * rowH + 30;
+      const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Spoken closeness versus script mutual readability dumbbell chart' }, host);
+      const sx = scale(0, 100, L, W - R);
+
+      [0, 25, 50, 75, 100].forEach((v) => {
+        svg('line', { x1: sx(v), x2: sx(v), y1: 6, y2: H - 22, stroke: COL.line, 'stroke-dasharray': '2 3' }, s);
+        text(s, sx(v), H - 6, `${v}%`, { 'text-anchor': 'middle', class: 'lbl' });
+      });
+
+      featured.forEach((g, i) => {
+        const y = 10 + i * rowH;
+        const yc = y + 13;
+        const isHero = g.id === 'hi-ur' || g.id === 'hi-mr';
+        if (isHero) {
+          svg('rect', { x: 4, y: y + 1, width: W - 8, height: rowH - 4, rx: 5, fill: g.id === 'hi-ur' ? COL.terraS : COL.tealS, opacity: 0.65 }, s);
+        }
+        text(s, L - 8, yc + 4, g.label, { 'text-anchor': 'end', 'font-weight': isHero ? '600' : '400' });
+        const line = svg('line', {
+          x1: sx(g.scriptReadability), x2: sx(g.spokenCloseness), y1: yc, y2: yc,
+          stroke: g.spokenVsScriptGap > 30 ? COL.terra : (g.spokenVsScriptGap < -5 ? COL.teal : COL.line2),
+          'stroke-width': isHero ? 4 : 3, 'stroke-linecap': 'round',
+        }, s);
+        const cScript = svg('circle', { cx: sx(g.scriptReadability), cy: yc, r: isHero ? 6.5 : 5.5, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 1.5 }, s);
+        const cSpoken = svg('circle', { cx: sx(g.spokenCloseness), cy: yc, r: isHero ? 6.5 : 5.5, fill: COL.teal, stroke: '#F2EFE8', 'stroke-width': 1.5 }, s);
+        const sign = g.spokenVsScriptGap >= 0 ? '+' : '';
+        text(s, W - R + 10, yc + 4, `${sign}${fmt.n(g.spokenVsScriptGap, 1)} pts`, { class: 'lbl' });
+
+        const tipHtml = `<b>${g.label} (${g.id})</b><br>`
+          + `Colloquial: ${g.colloquial}% · Formal: ${g.formal}%<br>`
+          + `Phonological: ${g.phonological}% · Syntactic: ${g.syntactic}%<br>`
+          + `Spoken mean: <b>${fmt.n(g.spokenCloseness, 1)}%</b> · Script readability: <b>${g.scriptReadability}%</b><br>`
+          + `Gap: <b>${sign}${fmt.n(g.spokenVsScriptGap, 1)} pts</b> (${g.regime})`;
+        hover(line, tipHtml);
+        hover(cScript, tipHtml);
+        hover(cSpoken, tipHtml);
+      });
+    }
+
+    // 18-language ledger table
+    document.getElementById('tbl-profiles').innerHTML = `<thead><tr>
+      <th>#</th><th>Language</th><th>Script</th><th>Type</th>
+      <th class="n">Ortho</th><th class="n">Hom.</th><th class="n">Sync.</th>
+      <th class="n">Deictic</th><th class="n">Bound.</th><th class="n">Clarity</th><th class="n">Phonemes</th>
+    </tr></thead><tbody>${sum.ranked.map((r) => `<tr>
+      <td class="n">${r.rank}</td>
+      <td><a href="calculator.html?lang=${r.code}"><b>${r.name}</b></a> <span class="small">${r.native_name}</span></td>
+      <td>${r.primary_script}</td>
+      <td><span class="chip ${r.script_type === 'abugida' || r.script_type === 'alphabet' && r.is_indian ? 'good' : (r.script_type === 'abjad' || r.script_type === 'logographic' ? 'bad' : 'info')}">${r.script_type.replace('_', ' / ')}</span></td>
+      <td class="n">${fmt.n(r.orthographic_depth, 0)}</td>
+      <td class="n">${fmt.n(r.homophony_density, 0)}</td>
+      <td class="n">${fmt.n(r.morphological_syncretism, 0)}</td>
+      <td class="n">${fmt.n(r.deictic_pragmatic_collapse, 0)}</td>
+      <td class="n">${fmt.n(r.boundary_ambiguity, 0)}</td>
+      <td class="n"><b>${fmt.n(r.clarityScore, 2)}</b></td>
+      <td class="n">${r.phoneme_rows}</td>
+    </tr>`).join('')}</tbody>`;
+
+    // Selected curated examples (6 of 14)
+    const pickIds = [1, 2, 6, 8, 11, 13];
+    const picked = pickIds.map((id) => data.examples.find((e) => e.id === id)).filter(Boolean);
+    document.getElementById('ex-preview').innerHTML = picked.map((e) => {
+      const cls = e.severity === 'advantage' ? 'good' : (e.severity === 'high' ? 'bad' : 'warn');
+      return `<div class="ex-item">
+        <div class="top">
+          <span class="meta">${e.lang_name} · ${e.dimension.replace('_', ' ')}</span>
+          <span class="chip ${cls}">${e.severity}</span>
+        </div>
+        <div class="term">${e.term_native}</div>
+        <div class="meta">${e.term_translit}</div>
+        <p>${e.comparison_note}</p>
+      </div>`;
+    }).join('');
+  </script>
+</body>
+</html>
